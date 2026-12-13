@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Cupo 4 sin registrar · Castilla Central</title>
+<title>Bicicleta registrada · Cupo 4 · Castilla Central</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="bici.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -32,6 +33,7 @@
   .pista::-webkit-scrollbar{display:none}
   .pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:3/2;margin:0;position:relative}
   .pista img,.pista svg{display:block;width:100%;height:100%;object-fit:cover}
+  .pista .real{position:absolute;inset:0}
   .etq{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px}
   .desliza{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;
            background:var(--amarillo);color:var(--negro);font-size:12px;font-weight:700;border-radius:999px;padding:6px 12px;
@@ -68,22 +70,91 @@
   .legal{margin-top:10px;font-size:10.5px;color:#7a7a80;text-align:center;line-height:1.5}
   .ejemplo{margin-top:14px;text-align:center;font-size:11px;color:#8a8a90;border:1px dashed #3a3a40;border-radius:12px;padding:8px}
 </style>
-<style>
-  .estado.pend{background:rgba(167,167,173,.12);border-color:#5a5a60;color:#c9c9ce}
-  .estado.pend i{background:#a7a7ad;box-shadow:0 0 0 4px rgba(167,167,173,.2)}
-  .vacio{border:1px dashed #3a3a40;border-radius:20px;padding:34px 18px 44px;text-align:center;color:var(--gris);font-size:14px;line-height:1.5}
-  .vacio b{display:block;color:var(--blanco);font-size:17px;margin-bottom:4px}
-</style>
 </head>
 <body>
 <main class="tarjeta">
-  <header><img src="../../logo.png" width="320" height="249" alt="Conjunto Castilla Central"></header>
+  <header>
+    <img src="../../logo.png" width="320" height="249" alt="Conjunto Castilla Central">
+  </header>
   <div class="onda" aria-hidden="true"></div>
-  <div class="estado pend"><i></i> Cupo sin registrar</div>
-  <section class="vacio"><b>Este cupo aún no tiene bicicleta registrada</b>Si este carnet es suyo, acérquese a la administración para registrar su bicicleta.</section>
+
+  <div class="estado"><i></i> Bicicleta registrada</div>
+
+  <section class="foto" aria-label="Fotos de la bicicleta y su dueño">
+    <div class="pista" id="pista" tabindex="0">
+      <figure>
+        <svg viewBox="0 0 720 480" role="img" aria-label="Foto de la bicicleta pendiente">
+          <rect width="720" height="480" fill="#26262b"/>
+          <g fill="none" stroke="#5c5c64" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="220" cy="290" r="95"/><circle cx="500" cy="290" r="95"/>
+            <path d="M220 290 L310 160 L460 160 L500 290 M310 160 L370 290 L460 160 M285 125 h55 M460 160 l-15 -45 h40"/>
+          </g>
+          <text x="360" y="410" text-anchor="middle" fill="#a7a7ad" font-family="Poppins,sans-serif" font-size="22">Foto de la bicicleta pendiente</text>
+        </svg>
+        <img class="real" src="bici.jpg" width="720" height="480" fetchpriority="high" decoding="async" alt="Foto de la bicicleta" onerror="this.remove()">
+        <span class="etq">Bicicleta</span>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 720 480" role="img" aria-label="Espacio para la foto del dueño con su bicicleta">
+          <rect width="720" height="480" fill="#26262b"/>
+          <circle cx="330" cy="130" r="44" fill="#4a4a52"/>
+          <path d="M262 300 q0-110 68-110 t68 110z" fill="#4a4a52"/>
+          <g fill="none" stroke="#5c5c64" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="300" cy="350" r="58"/><circle cx="500" cy="350" r="58"/>
+            <path d="M300 350 L370 270 L470 270 L500 350 M370 270 L410 350 L470 270 M355 245 h40 M470 270 l-10 -35 h30"/>
+          </g>
+          <text x="360" y="410" text-anchor="middle" fill="#a7a7ad" font-family="Poppins,sans-serif" font-size="22">Foto del dueño pendiente</text>
+        </svg>
+        <img class="real" src="dueno.jpg" width="720" height="480" decoding="async" alt="Foto del dueño con su bicicleta" onerror="this.remove()">
+        <span class="etq">Dueño con su bicicleta</span>
+      </figure>
+    </div>
+    <div class="desliza" id="desliza" aria-hidden="true">Desliza para ver la siguiente imagen <b>›</b></div>
+    <button class="flecha ant" id="ant" aria-label="Foto anterior" hidden>‹</button>
+    <button class="flecha sig" id="sig" aria-label="Foto siguiente">›</button>
+    <div class="puntos" aria-hidden="true"><i class="on"></i><i></i></div>
+  </section>
+
   <div class="cupo"><small>CUPO BICICLETA</small><b>4</b></div>
+
+  <div class="resaltes">
+    <div class="res"><span>Torre</span><b>2</b></div>
+    <div class="res"><span>Apartamento</span><b>608</b></div>
+  </div>
+
+  <section class="bloque" aria-label="Datos de la bicicleta">
+    <div class="fila"><span>Propietario</span><b>Nicolás Stiven Merchán López</b></div>
+    <div class="fila"><span>Documento</span><b>Doc. ••••7902</b></div>
+    <div class="fila"><span>Tipo de residente</span><b>Arrendatario</b></div>
+    <div class="fila"><span>Marca bicicleta</span><b>Ontrail</b></div>
+    <div class="fila"><span>Color bicicleta</span><b>Negra</b></div>
+    <div class="fila"><span>N.º de serie</span><b>ON11060469</b></div>
+  </section>
+
   <a class="porteria" href="tel:+573237628121">Comunicarse con la administración<small>Tel. 323 762 8121</small></a>
-  <p class="aviso">Parqueadero de bicicletas del Conjunto Castilla Central.</p>
+
+  <p class="aviso">Esta bicicleta está registrada en la administración del Conjunto Castilla Central para el cupo asignado.</p>
+  <p class="legal">Datos publicados con autorización del residente, conforme a la Ley 1581 de 2012 (Habeas Data). Para consultar, corregir o retirar sus datos, comuníquese con la administración del Conjunto Castilla Central.</p>
 </main>
+<script>
+{
+  const pista=document.getElementById('pista'), aviso=document.getElementById('desliza');
+  const ant=document.getElementById('ant'), sig=document.getElementById('sig');
+  const puntos=[...document.querySelectorAll('.puntos i')], n=puntos.length;
+  const ir=i=>pista.scrollTo({left:i*pista.clientWidth,behavior:'smooth'});
+  const actual=()=>Math.round(pista.scrollLeft/pista.clientWidth);
+  const pintar=()=>{
+    const i=actual();
+    puntos.forEach((p,k)=>p.classList.toggle('on',k===i));
+    ant.hidden=i===0; sig.hidden=i===n-1;
+    if(i===n-1){aviso.innerHTML='<b>‹</b> Desliza para volver a la bicicleta';aviso.classList.add('volver')}
+    else{aviso.innerHTML='Desliza para ver la siguiente imagen <b>›</b>';aviso.classList.remove('volver')}
+  };
+  pista.addEventListener('scroll',()=>requestAnimationFrame(pintar),{passive:true});
+  ant.addEventListener('click',()=>ir(actual()-1));
+  sig.addEventListener('click',()=>ir(actual()+1));
+  pista.addEventListener('keydown',e=>{if(e.key==='ArrowRight')ir(actual()+1);if(e.key==='ArrowLeft')ir(actual()-1)});
+}
+</script>
 </body>
 </html>
