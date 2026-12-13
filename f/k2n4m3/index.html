@@ -31,17 +31,17 @@
   .foto{position:relative;border:1px solid var(--linea);border-radius:20px;overflow:hidden;background:#2a2a30}
   .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .pista::-webkit-scrollbar{display:none}
-  .pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:3/2;margin:0;position:relative}
+  .pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:4/5;margin:0;position:relative}
   .pista img,.pista svg{display:block;width:100%;height:100%;object-fit:cover}
   .pista .real{position:absolute;inset:0}
-  .etq{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px}
+  .etq{position:absolute;left:10px;bottom:46px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px}
   .desliza{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;
            background:var(--amarillo);color:var(--negro);font-size:12px;font-weight:700;border-radius:999px;padding:6px 12px;
            box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:opacity .3s}
   .desliza b{display:inline-block;animation:mover 1.2s ease-in-out infinite}
   .desliza.volver b{animation-direction:reverse}
   @keyframes mover{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-  .puntos{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+  .puntos{position:absolute;right:12px;bottom:52px;display:flex;gap:6px}
   .puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .2s,width .2s}
   .puntos i.on{background:var(--amarillo);width:18px;border-radius:4px}
   .flecha{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;
@@ -147,8 +147,7 @@
     const i=actual();
     puntos.forEach((p,k)=>p.classList.toggle('on',k===i));
     ant.hidden=i===0; sig.hidden=i===n-1;
-    if(i===n-1){aviso.innerHTML='<b>‹</b> Desliza para volver a la bicicleta';aviso.classList.add('volver')}
-    else{aviso.innerHTML='Desliza para ver la siguiente imagen <b>›</b>';aviso.classList.remove('volver')}
+    aviso.style.opacity=i===0?'1':'0';
   };
   pista.addEventListener('scroll',()=>requestAnimationFrame(pintar),{passive:true});
   ant.addEventListener('click',()=>ir(actual()-1));
